@@ -148,6 +148,9 @@ const Chart = () => {
         </div>
         )}
           <h2>Chart</h2>
+          <div isStandalone style={{textAlign: 'center', marginBottom: '10px'}}>
+            <Link to="/comparison" style={{color: '#4CAF50', textDecoration: 'underline'}}>Compare Two Periods</Link>
+          </div>
           {/* Filter Controls */}
           {location.pathname === '/chart' && (
         <div className="filter-controls">
