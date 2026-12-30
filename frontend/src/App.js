@@ -12,6 +12,7 @@ import ExpenseList from './components/ExpenseList';
 import ExpenseForm from './components/ExpenseForm';
 import ExpenseEdit from './components/ExpenseEdit';
 import Chart from './components/Chart';
+import ComparisonChart from './components/ComparisonChart';
 import Account from './pages/Account';
 import About from './pages/AboutPage';
 import Contact from './pages/ContactPage';
@@ -38,6 +39,7 @@ function App() {
         <Route path="/createExpense" element={<ExpenseForm />} />
         <Route path="/editExpense/:expenseId" element={<ExpenseEdit />} />
         <Route path="/chart" element={<Chart />} />
+        <Route path="/comparison" element={<ComparisonChart />} />
         <Route path="/account" element={<Account />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
