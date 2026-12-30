@@ -1,7 +1,7 @@
 const AWS = require('aws-sdk');
 const { CognitoIdentityProviderClient, AdminUpdateUserAttributesCommand, AdminGetUserCommand } = require('@aws-sdk/client-cognito-identity-provider');
 const cognito = new AWS.CognitoIdentityServiceProvider();
-const { extractUsername } = require('./extractIds');
+const { extractUsername, extractUserId } = require('./extractIds');
 
 // Initialize Cognito Client
 const client = new CognitoIdentityProviderClient({ region: 'us-east-1' });
@@ -63,8 +63,9 @@ const updateUser = async (event) => {
 //////////////////////////////Delete Users//////////////////////////////
 const deleteUser = async (event) => {
     try {
-      // Extract userId
-      const userId = event.requestContext?.authorizer?.jwt?.claims?.sub;
+      // Extract user information
+      const userId = extractUserId(event);
+      const username = extractUsername(event);
       
       if (!userId) {
         return {
@@ -76,9 +77,8 @@ const deleteUser = async (event) => {
       // Define the params for deleting a user from Cognito
       const params = {
         UserPoolId: process.env.USER_POOL_ID,
-        Username: userId,
+        Username: username,
       };
-  
       // Call the deleteUser API of Cognito
       await cognito.adminDeleteUser(params).promise();
   
@@ -143,14 +143,14 @@ module.exports = {
     try {
         const httpMethod = event.requestContext.http.method;
         const path = event.requestContext.http.path;
-        const userId = event.requestContext?.authorizer?.jwt?.claims?.sub
+        const userId = event.requestContext?.authorizer?.jwt?.claims?.sub;
         const username = event.requestContext?.authorizer?.jwt?.claims?.username;
         console.log("event", event);
 
        if (httpMethod === "PATCH" && path.includes("user")) {
             return await updateUser({event, userId, username});
         } else if (httpMethod === "DELETE" && path.includes("user")) {
-            return await deleteUser({event,  userId});
+            return await deleteUser({event, userId, username});
         } else if (httpMethod === "GET" && path.includes("user")) {
             return await getUser({ event, userId, username });
         }
